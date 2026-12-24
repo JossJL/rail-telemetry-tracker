@@ -1,0 +1,40 @@
+# Python / uv / caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data, recordings, and database volumes
+data/
+*.jsonl
+!ingestion/tests/fixtures/*.jsonl
+*.db
+*.sqlite*
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Dagster
+dagster_home/
+.dagster/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
