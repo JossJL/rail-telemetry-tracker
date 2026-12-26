@@ -1,8 +1,11 @@
-# Sprint 1 — UK Rail Telemetry Ingestion Dependencies (Python 3.12)
-# Managed alongside pyproject.toml / uv.lock starting in Sprint 1 Checkpoint 1.
+# Sprint 1 — UK Rail Telemetry Ingestion Dependencies (Python 3.12, RDM Darwin Kafka XML)
+# Managed alongside ingestion/pyproject.toml and uv.lock starting in Sprint 1 Checkpoint 1.
+# Note: httpx, psycopg[binary,pool], and alembic are introduced in Sprint 2.
 
 # Runtime
-stomp.py>=8.1.2
+confluent-kafka>=2.6.0
+certifi>=2024.8.0
+lxml>=5.3.0
 pydantic>=2.10.0
 pydantic-settings>=2.7.0
 structlog>=24.4.0
@@ -12,5 +15,6 @@ prometheus-client>=0.21.0
 # Dev / Quality
 ruff>=0.8.0
 mypy>=1.13.0
+lxml-stubs>=0.5.1
 pytest>=8.3.0
 pre-commit>=4.0.0
