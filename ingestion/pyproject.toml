@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rail-ingest"
+version = "0.1.0"
+description = "RDM Darwin Push Port v18 Kafka XML ingestion worker"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "confluent-kafka>=2.6.0",
+    "certifi>=2024.8.0",
+    "lxml>=5.3.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+    "prometheus-client>=0.21.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+    "lxml-stubs>=0.5.1",
+    "pytest>=8.3.0",
+    "pre-commit>=4.0.0",
+]
+
+[project.scripts]
+rail-ingest = "rail_ingest.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rail_ingest"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
